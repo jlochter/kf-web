@@ -481,7 +481,7 @@ const VideoProcessor: React.FC = () => {
               <div>
                 <CardTitle className="text-xl">Select Video</CardTitle>
                 <CardDescription className="text-base">
-                  Drag and drop an MP4 file or click to select
+                  Drag and drop an MP4 or MOV file or click to select
                 </CardDescription>
               </div>
             </div>
@@ -531,10 +531,10 @@ const VideoProcessor: React.FC = () => {
                   <Upload className="mx-auto h-16 w-16 text-purple-400" />
                   <div>
                     <p className="text-xl font-semibold text-gray-700">
-                      Drop your MP4 file here, or click to browse
+                      Drop your MP4 or MOV file here, or click to browse
                     </p>
                     <p className="text-gray-500 mt-2">
-                      Only MP4 files are supported
+                      Only MP4 and MOV files are supported
                     </p>
                   </div>
                 </div>
