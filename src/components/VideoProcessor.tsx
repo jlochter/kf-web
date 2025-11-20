@@ -128,9 +128,10 @@ const VideoProcessor: React.FC = () => {
 
   const handleFileDrop = useCallback((e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    const droppedFiles = Array.from(e.dataTransfer.files);
-    const videoFile = droppedFiles.find((file) =>
-      file.type.startsWith("video/mp4")
+
+    const droppedFiles = Array.from(e.dataTransfer.files) as File[];
+    const videoFile = droppedFiles.find((file: File) =>
+      file.type.startsWith("video/mp4") || file.type === "video/quicktime" || file.name.toLowerCase().endsWith(".mov")
     );
 
     if (videoFile) {
@@ -146,7 +147,10 @@ const VideoProcessor: React.FC = () => {
   const handleFileSelect = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const selectedFile = e.target.files?.[0];
-      if (selectedFile && selectedFile.type.startsWith("video/mp4")) {
+      if (
+        selectedFile &&
+        (selectedFile.type.startsWith("video/mp4") || selectedFile.type === "video/quicktime" || selectedFile.name.toLowerCase().endsWith(".mov"))
+      ) {
         setFile(selectedFile);
         setLogContent("");
         setKeyframes([]);
@@ -539,7 +543,7 @@ const VideoProcessor: React.FC = () => {
             <input
               ref={fileInputRef}
               type="file"
-              accept="video/mp4"
+              accept="video/mp4,video/quicktime,.mov"
               onChange={handleFileSelect}
               className="hidden"
             />
